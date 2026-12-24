@@ -338,7 +338,9 @@ lemma sub_bound {k L G_L : ℕ}
   subst hdiff
   refine ⟨by dsimp; omega, hb, by dsimp; omega, by dsimp; omega, ?_⟩
   have hsub := hL _ (isRuler_sub x hx a hb)
-  have hsub' : ((G_L : ℕ) : ℝ) ≤ x ⟨a + L, hb⟩ - x ⟨a, by omega⟩ := by
+  have hsub' : ((G_L : ℕ) : ℝ) ≤ x ⟨a + L, by omega⟩ - x ⟨a, by omega⟩ := by
+    have hc : ((G_L : ℕ) : ℝ) = (G_L : ℝ) := by norm_num
+    rw [hc]
     simpa [Fin.last] using hsub
   unfold evalHyp
   dsimp
@@ -485,7 +487,8 @@ theorem cert6_ok : checkTree 6 25 base6 tree6 = true := cert6_root
 
 theorem bound_1 (x : Fin (1 + 1) → ℝ) (hx : IsRuler x) : (1 : ℝ) ≤ x (Fin.last 1) := by
   have h0 : x 0 = 0 := hx.1
-  suffices hs : ((1 : ℕ) : ℝ) ≤ x (Fin.last 1) - x 0 by push_cast at hs; linarith
+  have hc : ((1 : ℕ) : ℝ) = (1 : ℝ) := by norm_num
+  suffices hs : ((1 : ℕ) : ℝ) ≤ x (Fin.last 1) - x 0 by rw [hc] at hs; linarith
   refine checkTree_sound 1 1 (by omega) x hx base1 tree1 ?_ cert1_ok
   intro h hh
   simp only [base1, List.mem_cons, List.not_mem_nil, or_false] at hh
@@ -494,7 +497,8 @@ theorem bound_1 (x : Fin (1 + 1) → ℝ) (hx : IsRuler x) : (1 : ℝ) ≤ x (Fi
 
 theorem bound_2 (x : Fin (2 + 1) → ℝ) (hx : IsRuler x) : (3 : ℝ) ≤ x (Fin.last 2) := by
   have h0 : x 0 = 0 := hx.1
-  suffices hs : ((3 : ℕ) : ℝ) ≤ x (Fin.last 2) - x 0 by push_cast at hs; linarith
+  have hc : ((3 : ℕ) : ℝ) = (3 : ℝ) := by norm_num
+  suffices hs : ((3 : ℕ) : ℝ) ≤ x (Fin.last 2) - x 0 by rw [hc] at hs; linarith
   refine checkTree_sound 2 3 (by omega) x hx base2 tree2 ?_ cert2_ok
   intro h hh
   simp only [base2, List.mem_cons, List.not_mem_nil, or_false] at hh
@@ -505,7 +509,8 @@ theorem bound_2 (x : Fin (2 + 1) → ℝ) (hx : IsRuler x) : (3 : ℝ) ≤ x (Fi
 
 theorem bound_3 (x : Fin (3 + 1) → ℝ) (hx : IsRuler x) : (6 : ℝ) ≤ x (Fin.last 3) := by
   have h0 : x 0 = 0 := hx.1
-  suffices hs : ((6 : ℕ) : ℝ) ≤ x (Fin.last 3) - x 0 by push_cast at hs; linarith
+  have hc : ((6 : ℕ) : ℝ) = (6 : ℝ) := by norm_num
+  suffices hs : ((6 : ℕ) : ℝ) ≤ x (Fin.last 3) - x 0 by rw [hc] at hs; linarith
   refine checkTree_sound 3 6 (by omega) x hx base3 tree3 ?_ cert3_ok
   intro h hh
   simp only [base3, List.mem_cons, List.not_mem_nil, or_false] at hh
@@ -522,7 +527,8 @@ theorem bound_3 (x : Fin (3 + 1) → ℝ) (hx : IsRuler x) : (6 : ℝ) ≤ x (Fi
 
 theorem bound_4 (x : Fin (4 + 1) → ℝ) (hx : IsRuler x) : (11 : ℝ) ≤ x (Fin.last 4) := by
   have h0 : x 0 = 0 := hx.1
-  suffices hs : ((11 : ℕ) : ℝ) ≤ x (Fin.last 4) - x 0 by push_cast at hs; linarith
+  have hc : ((11 : ℕ) : ℝ) = (11 : ℝ) := by norm_num
+  suffices hs : ((11 : ℕ) : ℝ) ≤ x (Fin.last 4) - x 0 by rw [hc] at hs; linarith
   refine checkTree_sound 4 11 (by omega) x hx base4 tree4 ?_ cert4_ok
   intro h hh
   simp only [base4, List.mem_cons, List.not_mem_nil, or_false] at hh
@@ -547,7 +553,8 @@ theorem bound_4 (x : Fin (4 + 1) → ℝ) (hx : IsRuler x) : (11 : ℝ) ≤ x (F
 
 theorem bound_5 (x : Fin (5 + 1) → ℝ) (hx : IsRuler x) : (17 : ℝ) ≤ x (Fin.last 5) := by
   have h0 : x 0 = 0 := hx.1
-  suffices hs : ((17 : ℕ) : ℝ) ≤ x (Fin.last 5) - x 0 by push_cast at hs; linarith
+  have hc : ((17 : ℕ) : ℝ) = (17 : ℝ) := by norm_num
+  suffices hs : ((17 : ℕ) : ℝ) ≤ x (Fin.last 5) - x 0 by rw [hc] at hs; linarith
   refine checkTree_sound 5 17 (by omega) x hx base5 tree5 ?_ cert5_ok
   intro h hh
   simp only [base5, List.mem_cons, List.not_mem_nil, or_false] at hh
@@ -582,7 +589,8 @@ theorem bound_5 (x : Fin (5 + 1) → ℝ) (hx : IsRuler x) : (17 : ℝ) ≤ x (F
 
 theorem bound_6 (x : Fin (6 + 1) → ℝ) (hx : IsRuler x) : (25 : ℝ) ≤ x (Fin.last 6) := by
   have h0 : x 0 = 0 := hx.1
-  suffices hs : ((25 : ℕ) : ℝ) ≤ x (Fin.last 6) - x 0 by push_cast at hs; linarith
+  have hc : ((25 : ℕ) : ℝ) = (25 : ℝ) := by norm_num
+  suffices hs : ((25 : ℕ) : ℝ) ≤ x (Fin.last 6) - x 0 by rw [hc] at hs; linarith
   refine checkTree_sound 6 25 (by omega) x hx base6 tree6 ?_ cert6_ok
   intro h hh
   simp only [base6, List.mem_cons, List.not_mem_nil, or_false] at hh
