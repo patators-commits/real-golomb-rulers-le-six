@@ -1,0 +1,32 @@
+{
+  "title": "Equality of Real and Integer Optimal Golomb Ruler Lengths Up to Seven Marks (k <= 6)",
+  "upload_type": "software",
+  "description": "<p>Unconditional Lean 4.37.1 + Mathlib v4.37.1 formalization (zero sorry, zero native_decide) proving that for every k <= 6 (up to 7 marks, optimal lengths 0, 1, 3, 6, 11, 17, 25; OEIS A003022) and every real-mark Golomb ruler x : Fin (k + 1) -> Real satisfying unit separation of pairwise distances, there exists an integer Golomb ruler y : Fin (k + 1) -> Int with length y (Fin.last k) <= x (Fin.last k). Formalizes the k <= 6 range of Esther Notik (arXiv:2611.22656v3) and FormalConjectures/Arxiv/2611.22656/RealGolombRulers.lean via a kernel-reducible reflective integer Farkas certificate tree with inductive sub-ruler cuts.</p><p>Verified with zero <code>sorry</code> and zero <code>native_decide</code> across three independent Lean 4 kernels (<code>Lean v4.37.1</code>, <code>con-ron</code>, and <code>NanoDa</code>) via <code>lake comparator</code>, accompanying <em>Action Sufficiency, Resource Economy, and Distributed Intelligence</em> (<a href=\"https://doi.org/10.5281/zenodo.25601139\">doi:10.5281/zenodo.25601139</a>).</p>",
+  "creators": [
+    {
+      "name": "Voskresenskii, Aleksei",
+      "affiliation": "Independent Researcher",
+      "orcid": "0009-0001-8385-9704"
+    }
+  ],
+  "license": "Apache-2.0",
+  "keywords": [
+    "Lean 4",
+    "Golomb rulers",
+    "Farkas certificate",
+    "additive combinatorics",
+    "Action Sufficiency Theory"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.25601139",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://github.com/patators-commits/real-golomb-rulers-le-six",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ]
+}
