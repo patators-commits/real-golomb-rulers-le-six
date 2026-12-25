@@ -28,7 +28,7 @@ sources:
     id: "https://arxiv.org/abs/2611.22656v3"
     type: "paper"
     location: "arXiv:2611.22656v3 [math.CO], Definition 1 and k <= 6 range (up to seven marks, length 25)"
-    relationship: "formalizes-part"
+    relationship: "adapts"
     author_endorsement: "not-contacted"
     note: >-
       Introduces real-mark Golomb rulers with unit pairwise distance separation, proves equality
